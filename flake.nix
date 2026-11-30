@@ -4,7 +4,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nixpkgs-keyguard.url = "github:NixOS/nixpkgs/4fe25e12eb9f4c744966dd3de5a05246cf098601";
     nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
     bootvine = {
       url = "git+https://codeberg.org/wvhulle/bootvine";
@@ -117,11 +116,6 @@
               ];
               extraSpecialArgs = {
                 inherit (inputs) agenix freesm spicetify;
-                keyguard =
-                  (import inputs.nixpkgs-keyguard {
-                    system = hostSystems.momiji;
-                    config.allowUnfree = true;
-                  }).keyguard;
               };
             };
           }

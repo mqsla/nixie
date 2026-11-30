@@ -1,6 +1,5 @@
 {
   agenix,
-  keyguard,
   pkgs,
   ...
 }: {
@@ -29,6 +28,7 @@
       audacity
       ayugram-desktop
       codex
+      claude-code
       ente-auth
       keyguard
       mangohud
