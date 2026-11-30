@@ -88,5 +88,6 @@
     openssl
     ouch
     ripgrep
+    nwipe
   ];
 }
