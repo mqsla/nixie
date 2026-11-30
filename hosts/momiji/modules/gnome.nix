@@ -9,7 +9,6 @@
         prev.gnomeExtensions
         // {
           copyous = prev.gnomeExtensions.copyous.overrideAttrs (old: {
-            buildInputs = (old.buildInputs or []) ++ [final.libgda5];
             postPatch =
               (old.postPatch or "")
               + ''
@@ -22,10 +21,6 @@
             postInstall =
               (old.postInstall or "")
               + ''
-                sed -i "s|/nix/store/[^']*-libgda-6[^']*|${final.libgda5}/lib/girepository-1.0|g" \
-                  $out/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/database/entryTracker.js \
-                  $out/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/preferences/dependencies/dependencies.js
-
                 cp ${final.fetchurl {
                   url = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/es/highlight.min.js";
                   hash = "sha256-eGWDmUnwdk2eCiHjEaTixCYz7q7oyl7BJ7hkOFZXMf4=";
@@ -38,19 +33,20 @@
 
   services = {
     desktopManager.gnome.enable = true;
+    displayManager.defaultSession = "gnome";
     displayManager.gdm.enable = true;
+  };
+
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
   };
 
   programs = {
     dconf.enable = true;
-    nautilus-open-any-terminal = {
-      enable = true;
-      terminal = "ghostty";
-    };
   };
 
   environment = {
-    gnome.excludePackages = [pkgs.gnome-console];
     sessionVariables.NAUTILUS_4_EXTENSION_DIR = lib.mkForce "/run/current-system/sw/lib/nautilus/extensions-4";
   };
 
