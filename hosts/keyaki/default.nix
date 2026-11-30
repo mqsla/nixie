@@ -9,12 +9,10 @@
     ./modules/gaming.nix
     ./modules/sober.nix
     ./modules/bettbox.nix
-    ./modules/reverse-ssh.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-
   services.bootvine.enable = true;
 
   networking.hostName = "keyaki";
