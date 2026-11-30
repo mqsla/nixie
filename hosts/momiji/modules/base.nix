@@ -2,6 +2,7 @@
   nixpkgs.config.allowUnfree = true;
 
   boot = {
+    supportedFilesystems = ["ntfs-3g"];
     kernelPackages = pkgs.linuxPackages_latest;
     loader = {
       efi.canTouchEfiVariables = true;
