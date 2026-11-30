@@ -31,6 +31,7 @@
       claude-code
       ente-auth
       keyguard
+      krita
       mangohud
       rustdesk-flutter
       scrcpy
