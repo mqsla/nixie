@@ -16,6 +16,7 @@
     # ./modules/womic.nix
     ./modules/openrgb.nix
     ./modules/sober.nix
+    ./modules/transmission.nix
   ];
 
   networking.hostName = "momiji";
