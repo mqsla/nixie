@@ -176,6 +176,25 @@
       equicord.enable = true;
       krisp.enable = false;
       openASAR.enable = true;
+      phoenix = {
+        enable = true;
+        sunbird = {
+          enable = true;
+          config.plugins = {
+            bigger-stream-preview.enable = true;
+            disable-call-idle.enable = true;
+            fakenitro.enable = true;
+            favorite-anything.enable = true;
+            message-latency.enable = true;
+            message-logger.enable = true;
+            permissions-viewer.enable = true;
+            platform-indicators.enable = true;
+            translate.enable = true;
+            valid-user.enable = true;
+            view-icons.enable = true;
+          };
+        };
+      };
     };
   };
 }
