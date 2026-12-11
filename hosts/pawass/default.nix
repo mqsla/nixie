@@ -2,6 +2,7 @@
   imports = [
     ./hardware.nix
     ./networking.nix
+    ./modules/zipline.nix
     ./modules/caddy
   ];
 

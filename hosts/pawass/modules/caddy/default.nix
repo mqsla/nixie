@@ -112,11 +112,13 @@
         }
       '';
 
-      "zp.taiwan1989.xyz".extraConfig = ''
+      "elimy.taiwan1989.xyz".extraConfig = ''
         handle {
           reverse_proxy 127.0.0.1:3000 {
             header_up Host {host}
             header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
           }
         }
       '';
