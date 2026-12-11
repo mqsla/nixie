@@ -6,6 +6,7 @@
 | --- | --- |
 | `momiji` | my desktop and gaming workstation |
 | `keyaki` | Ryzen/Radeon KDE gaming workstation belonging to [@TVRZ](https://github.com/tvrzdev) |
+| `icho 🇵🇱` | VPS in Poland |
 | `fuchsia 🇳🇱` | VPS hosted by play2go.cloud - not recommended due to poor network quality |
 | `pawass 🇩🇪` | VPS belonging to [@NeMarkAdderly](https://github.com/NeMarkAdderly), also hosted on play2go.cloud |
 | `sugi` | example meta-config |

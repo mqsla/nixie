@@ -64,9 +64,9 @@
     hostSystems = {
       momiji = "x86_64-linux";
       keyaki = "x86_64-linux";
+      icho = "x86_64-linux";
       fuchsia = "x86_64-linux";
       pawass = "x86_64-linux";
-      icho = "x86_64-linux";
     };
     supportedSystems = nixpkgs.lib.unique (builtins.attrValues hostSystems);
     forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
@@ -151,6 +151,13 @@
         ];
       };
 
+      icho = mkNixosSystem {
+        nixpkgsSource = nixpkgs-stable;
+        system = hostSystems.icho;
+        specialArgs = {inherit inputs;};
+        modules = [./hosts/icho];
+      };
+
       fuchsia = mkNixosSystem {
         system = hostSystems.fuchsia;
         specialArgs = {inherit inputs;};
@@ -166,13 +173,6 @@
         system = hostSystems.pawass;
         specialArgs = {inherit inputs;};
         modules = [./hosts/pawass];
-      };
-
-      icho = mkNixosSystem {
-        nixpkgsSource = nixpkgs-stable;
-        system = hostSystems.icho;
-        specialArgs = {inherit inputs;};
-        modules = [./hosts/icho];
       };
     };
 
