@@ -1,6 +1,8 @@
 {
   momiji.yanville = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIKcr0h84VN+28AAEw33XLg1t3qHBdQJ1WW/9ZhgBSb2 wanivy/pc";
 
+  icho.yanville = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK6Vv5B4iWKw/Ae9g4Z7kjJxeKXKWseK5wkzZGr1/5i6 yanville@icho";
+
   fuchsia = {
     yanville = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO3GjcUT4hKEmqVg4DaJhdySRWNdRYgqfleaP2p/aK3b yanville@fuchsia";
     tvrz = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEeTB+PkqGdH+qMxG/c/i3AFzDiZEqOvSQFNga32U/5h TVRZdev@gmail.com";

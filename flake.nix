@@ -1,8 +1,9 @@
 {
-  description = "NixOS configurations for momiji, keyaki, fuchsia and pawass";
+  description = "NixOS configurations for momiji, keyaki, icho, fuchsia and pawass";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
     bootvine = {
@@ -56,6 +57,7 @@
 
   outputs = inputs @ {
     nixpkgs,
+    nixpkgs-stable,
     nixpkgs-unstable,
     ...
   }: let
@@ -64,6 +66,7 @@
       keyaki = "x86_64-linux";
       fuchsia = "x86_64-linux";
       pawass = "x86_64-linux";
+      icho = "x86_64-linux";
     };
     supportedSystems = nixpkgs.lib.unique (builtins.attrValues hostSystems);
     forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
@@ -163,6 +166,13 @@
         system = hostSystems.pawass;
         specialArgs = {inherit inputs;};
         modules = [./hosts/pawass];
+      };
+
+      icho = mkNixosSystem {
+        nixpkgsSource = nixpkgs-stable;
+        system = hostSystems.icho;
+        specialArgs = {inherit inputs;};
+        modules = [./hosts/icho];
       };
     };
 
