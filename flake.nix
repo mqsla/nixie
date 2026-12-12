@@ -172,7 +172,10 @@
       pawass = mkNixosSystem {
         system = hostSystems.pawass;
         specialArgs = {inherit inputs;};
-        modules = [./hosts/pawass];
+        modules = [
+          inputs.agenix.nixosModules.default
+          ./hosts/pawass
+        ];
       };
     };
 

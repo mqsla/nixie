@@ -1,4 +1,6 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  keys = import ../keys.nix;
+in {
   imports = [
     ./hardware.nix
     ./networking.nix
@@ -26,6 +28,7 @@
     mutableUsers = false;
     users.root = {
       hashedPassword = "$y$j9T$.8090qVZPCnP4lMpHrYvI/$ky3wRK0oBS2j.6VoCBwxJEvHcM6WxCZ.vlijy.IslU3";
+      openssh.authorizedKeys.keys = [keys.pawass.yanville];
       shell = pkgs.zsh;
     };
   };
@@ -50,7 +53,7 @@
       KbdInteractiveAuthentication = false;
       PasswordAuthentication = true;
       PermitRootLogin = "yes";
-      PubkeyAuthentication = false;
+      PubkeyAuthentication = true;
       X11Forwarding = false;
     };
   };

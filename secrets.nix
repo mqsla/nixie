@@ -5,6 +5,12 @@ let
     keys.fuchsia.host
   ];
 in {
+  # --- Pawass ---
+  "secrets/pawass/zipline.env.age".publicKeys = [
+    keys.pawass.host
+    keys.pawass.yanville
+  ];
+
   # --- Calagopus ---
   "secrets/fuchsia/calagopus/app-encryption-key.age".publicKeys = recipients;
   "secrets/fuchsia/calagopus/wings-token-id.age".publicKeys = recipients;
