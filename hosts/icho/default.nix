@@ -4,6 +4,7 @@ in {
   imports = [
     ./hardware.nix
     ./networking.nix
+    ./modules/caddy.nix
     ./modules/mpc-bot.nix
   ];
 
