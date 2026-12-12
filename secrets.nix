@@ -5,6 +5,13 @@ let
     keys.fuchsia.host
   ];
 in {
+  # --- Icho ---
+  "secrets/icho/mpc-bot-env.age".publicKeys = [
+    keys.icho.yanville
+    keys.icho.tvrz
+    keys.icho.host
+  ];
+
   # --- Pawass ---
   "secrets/pawass/zipline.env.age".publicKeys = [
     keys.pawass.host

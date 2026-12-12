@@ -329,6 +329,27 @@
         "type": "github"
       }
     },
+    "mpc-bot": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797092552,
+        "narHash": "sha256-TfdHM76scCfh3ZuytPPjnUMEb/SeiqRppfLpAPn1iqA=",
+        "ref": "mpc-bot-golang",
+        "rev": "df7cf9327844d9f6798a75524caf72458866e39a",
+        "revCount": 197,
+        "type": "git",
+        "url": "ssh://git@github.com/TVRZdev/MPC-bot.git"
+      },
+      "original": {
+        "ref": "mpc-bot-golang",
+        "type": "git",
+        "url": "ssh://git@github.com/TVRZdev/MPC-bot.git"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -494,6 +515,7 @@
         "freesm": "freesm",
         "home-manager-unstable": "home-manager-unstable",
         "lanzaboote": "lanzaboote",
+        "mpc-bot": "mpc-bot",
         "nix-flatpak": "nix-flatpak",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_2",

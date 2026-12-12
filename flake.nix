@@ -31,6 +31,10 @@
       url = "github:hercules-ci/arion";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mpc-bot = {
+      url = "git+ssh://git@github.com/TVRZdev/MPC-bot.git?ref=mpc-bot-golang";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     freesm = {
       url = "github:freesmteam/freesmlauncher";
@@ -157,7 +161,11 @@
         nixpkgsSource = nixpkgs;
         system = hostSystems.icho;
         specialArgs = {inherit inputs;};
-        modules = [./hosts/icho];
+        modules = [
+          inputs.agenix.nixosModules.default
+          inputs.mpc-bot.nixosModules.default
+          ./hosts/icho
+        ];
       };
 
       fuchsia = mkNixosSystem {

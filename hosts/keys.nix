@@ -1,7 +1,11 @@
 {
   momiji.yanville = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIKcr0h84VN+28AAEw33XLg1t3qHBdQJ1WW/9ZhgBSb2 wanivy/pc";
 
-  icho.yanville = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK6Vv5B4iWKw/Ae9g4Z7kjJxeKXKWseK5wkzZGr1/5i6 yanville@icho";
+  icho = {
+    yanville = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK6Vv5B4iWKw/Ae9g4Z7kjJxeKXKWseK5wkzZGr1/5i6 yanville@icho";
+    tvrz = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICR6X0DwAggLuxejd8vUZ+S4DTXmiK3HasGlhnGnxHAH tvrz@icho";
+    host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMupEypgeJYGykM76LS3Ce0kB5xc3NTUWetwzOo9l3lN host@icho";
+  };
 
   pawass = {
     yanville = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBCnGQ/ZCA+jlnwzrYHPxFKiwREF5wWuVsPx5SOMLMfD yanville@pawass";

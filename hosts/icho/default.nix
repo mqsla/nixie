@@ -4,6 +4,7 @@ in {
   imports = [
     ./hardware.nix
     ./networking.nix
+    ./modules/mpc-bot.nix
   ];
 
   boot.loader = {
@@ -28,6 +29,13 @@ in {
     openssh.authorizedKeys.keys = [keys.icho.yanville];
   };
 
+  users.users.tvrz = {
+    isNormalUser = true;
+    extraGroups = ["wheel"];
+    shell = pkgs.zsh;
+    openssh.authorizedKeys.keys = [keys.icho.tvrz];
+  };
+
   programs.zsh = {
     enable = true;
     autosuggestions.enable = true;
@@ -44,11 +52,15 @@ in {
       enable = true;
       theme = "clean";
       plugins = ["git"];
+      preLoaded = ''
+        [[ $USER == tvrz ]] && ZSH_THEME="bira"
+      '';
     };
   };
 
   systemd.tmpfiles.rules = [
     "f /home/yanville/.zshrc 0644 yanville users - -"
+    "f /home/tvrz/.zshrc 0644 tvrz users - -"
   ];
 
   security.sudo.wheelNeedsPassword = false;
