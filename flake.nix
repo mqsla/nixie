@@ -2,8 +2,7 @@
   description = "NixOS configurations for momiji, keyaki, icho, fuchsia and pawass";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
     bootvine = {
@@ -26,6 +25,10 @@
     };
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    arion = {
+      url = "github:hercules-ci/arion";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -57,7 +60,6 @@
 
   outputs = inputs @ {
     nixpkgs,
-    nixpkgs-stable,
     nixpkgs-unstable,
     ...
   }: let
@@ -152,7 +154,7 @@
       };
 
       icho = mkNixosSystem {
-        nixpkgsSource = nixpkgs-stable;
+        nixpkgsSource = nixpkgs;
         system = hostSystems.icho;
         specialArgs = {inherit inputs;};
         modules = [./hosts/icho];
@@ -174,6 +176,7 @@
         specialArgs = {inherit inputs;};
         modules = [
           inputs.agenix.nixosModules.default
+          inputs.arion.nixosModules.arion
           ./hosts/pawass
         ];
       };

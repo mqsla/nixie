@@ -6,6 +6,7 @@ in {
     ./networking.nix
     ./modules/zipline.nix
     ./modules/caddy
+    ./modules/docker.nix
   ];
 
   boot.loader = {
@@ -84,7 +85,6 @@ in {
     iperf3
     mtr
     nano
-    docker-compose
   ];
 
   nix.settings = {
