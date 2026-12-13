@@ -36,10 +36,6 @@ in {
   programs.zsh.enable = true;
   programs.zsh.ohMyZsh.theme = "clean";
 
-  systemd.tmpfiles.rules = [
-    "f /root/.zshrc 0600 root root - -"
-  ];
-
   services.openssh = {
     enable = true;
     openFirewall = true;

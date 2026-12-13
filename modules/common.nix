@@ -37,6 +37,21 @@
     whois
   ];
 
+  systemd.tmpfiles.rules = lib.optionals config.programs.zsh.enable (
+    lib.concatLists (
+      lib.mapAttrsToList (
+        name: user:
+          lib.optional (user.isNormalUser || name == "root")
+          "f ${user.home}/.zshrc ${
+            if name == "root"
+            then "0600"
+            else "0644"
+          } ${name} ${user.group} - -"
+      )
+      config.users.users
+    )
+  );
+
   i18n = {
     defaultLocale = lib.mkDefault "en_US.UTF-8";
     extraLocaleSettings = lib.mkDefault {

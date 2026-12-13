@@ -48,11 +48,6 @@ in {
     '';
   };
 
-  systemd.tmpfiles.rules = [
-    "f /home/yanville/.zshrc 0644 yanville users - -"
-    "f /home/tvrz/.zshrc 0644 tvrz users - -"
-  ];
-
   security.sudo.wheelNeedsPassword = false;
 
   services.openssh = {
