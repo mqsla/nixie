@@ -20,7 +20,6 @@ in {
 
   networking.hostName = "icho";
 
-  time.timeZone = "Etc/UTC";
   i18n.defaultLocale = "C.UTF-8";
 
   users.users.yanville = {
@@ -37,26 +36,13 @@ in {
     openssh.authorizedKeys.keys = [keys.icho.tvrz];
   };
 
-  programs.zsh = {
-    enable = true;
-    autosuggestions.enable = true;
-    syntaxHighlighting.enable = true;
-    shellAliases = {
-      ls = "eza --icons=auto --group-directories-first";
-      ll = "eza --icons=auto --group-directories-first -lah --git";
+  programs.zsh.enable = true;
 
-      grep = "rg --color=auto --smart-case";
-      egrep = "rg --color=auto --smart-case";
-      fgrep = "rg --color=auto --smart-case --fixed-strings";
-    };
-    ohMyZsh = {
-      enable = true;
-      theme = "clean";
-      plugins = ["git"];
-      preLoaded = ''
-        [[ $USER == tvrz ]] && ZSH_THEME="bira"
-      '';
-    };
+  programs.zsh.ohMyZsh = {
+    theme = "clean";
+    preLoaded = ''
+      [[ $USER == tvrz ]] && ZSH_THEME="bira"
+    '';
   };
 
   systemd.tmpfiles.rules = [
@@ -84,23 +70,7 @@ in {
     openFirewall = true;
   };
 
-  environment.systemPackages = with pkgs; [
-    curl
-    fastfetch
-    git
-    htop
-    iperf3
-    mtr
-    nano
-    speedtest-cli
-    vim
-  ];
-
   nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
     trusted-users = ["yanville"];
   };
 

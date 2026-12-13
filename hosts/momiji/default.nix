@@ -23,6 +23,8 @@
   system.stateVersion = "26.05";
   services.bootvine.enable = true;
 
+  programs.zsh.enable = true;
+
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;

@@ -45,24 +45,10 @@
 
   programs = {
     home-manager.enable = true;
-    fastfetch.enable = true;
     zsh = {
       enable = true;
-      package = null;
-      autosuggestion.enable = true;
-      syntaxHighlighting.enable = true;
-      shellAliases = {
-        ls = "eza --icons=auto --group-directories-first";
-        ll = "eza --icons=auto --group-directories-first -lah --git";
-
-        grep = "rg --color=auto --smart-case";
-        egrep = "rg --color=auto --smart-case";
-        fgrep = "rg --color=auto --smart-case --fixed-strings";
-      };
       oh-my-zsh = {
-        enable = true;
         theme = "bira";
-        plugins = ["git"];
       };
     };
   };

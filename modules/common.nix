@@ -1,0 +1,83 @@
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  boot.loader.systemd-boot.enable = lib.mkDefault true;
+
+  environment.systemPackages = with pkgs; [
+    (
+      if config.networking.hostName == "momiji"
+      then btop-cuda
+      else btop
+    )
+    curl
+    dnsutils
+    eza
+    ethtool
+    fastfetch
+    git
+    htop
+    iperf3
+    iproute2
+    iputils
+    mtr
+    nano
+    netcat-openbsd
+    nftables
+    openssl
+    ouch
+    ripgrep
+    speedtest-cli
+    tcpdump
+    traceroute
+    vim
+    wget
+    whois
+  ];
+
+  i18n = {
+    defaultLocale = lib.mkDefault "en_US.UTF-8";
+    extraLocaleSettings = lib.mkDefault {
+      LC_ADDRESS = "en_US.UTF-8";
+      LC_COLLATE = "en_US.UTF-8";
+      LC_CTYPE = "en_US.UTF-8";
+      LC_IDENTIFICATION = "en_US.UTF-8";
+      LC_MEASUREMENT = "en_US.UTF-8";
+      LC_MESSAGES = "en_US.UTF-8";
+      LC_MONETARY = "en_US.UTF-8";
+      LC_NAME = "en_US.UTF-8";
+      LC_NUMERIC = "en_US.UTF-8";
+      LC_PAPER = "en_US.UTF-8";
+      LC_TELEPHONE = "en_US.UTF-8";
+      LC_TIME = "en_US.UTF-8";
+    };
+  };
+
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
+  nixpkgs.config.allowUnfree = lib.mkDefault true;
+
+  programs.zsh = {
+    autosuggestions.enable = true;
+    ohMyZsh = {
+      enable = lib.mkDefault config.programs.zsh.enable;
+      plugins = ["git"];
+    };
+    shellAliases = {
+      egrep = "rg --color=auto --smart-case";
+      fgrep = "rg --color=auto --smart-case --fixed-strings";
+      grep = "rg --color=auto --smart-case";
+      ll = "eza --icons=auto --group-directories-first -lah --git";
+      ls = "eza --icons=auto --group-directories-first";
+      z = "cd";
+    };
+    syntaxHighlighting.enable = true;
+  };
+
+  time.timeZone = lib.mkDefault "UTC";
+}

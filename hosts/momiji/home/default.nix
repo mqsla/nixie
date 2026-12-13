@@ -60,12 +60,11 @@
 
   programs = {
     home-manager.enable = true;
-    fastfetch.enable = true;
     zsh = {
       enable = true;
-      package = null;
-      autosuggestion.enable = true;
-      syntaxHighlighting.enable = true;
+      oh-my-zsh = {
+        theme = "clean";
+      };
       initContent = ''
         secret() (EDITOR="''${EDITOR:-nano}" agenix -e "$1" -i "$2")
       '';
@@ -73,18 +72,6 @@
         deploy-fuchsia = "NH_SSHOPTS='-4 -F /dev/null -i /home/yanville/.ssh/id_ed25519_fuchsia -o IdentitiesOnly=yes' nh os switch path:/home/yanville/nixos --hostname fuchsia --target-host yanville@144.31.203.21 --elevation-strategy passwordless --ask";
         deploy-icho = "NH_SSHOPTS='-4 -F /dev/null -i /home/yanville/.ssh/id_ed25519_icho -o IdentitiesOnly=yes' nh os switch path:/home/yanville/nixos --hostname icho --target-host yanville@icho.wanivy.com --elevation-strategy passwordless --ask";
         deploy-tvrz = "nh os switch ~/nixos -H keyaki --target-host tvrz-deploy -e passwordless --ask";
-
-        ls = "eza --icons=auto --group-directories-first";
-        ll = "eza --icons=auto --group-directories-first -lah --git";
-
-        grep = "rg --color=auto --smart-case";
-        egrep = "rg --color=auto --smart-case";
-        fgrep = "rg --color=auto --smart-case --fixed-strings";
-      };
-      oh-my-zsh = {
-        enable = true;
-        theme = "clean";
-        plugins = ["git"];
       };
     };
   };

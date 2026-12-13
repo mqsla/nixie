@@ -1,6 +1,5 @@
 {pkgs, ...}: {
   nixpkgs.config = {
-    allowUnfree = true;
     permittedInsecurePackages = [];
     problems.handlers."gtk+".broken = "ignore";
   };
@@ -12,28 +11,9 @@
   };
 
   time.timeZone = "Europe/Moscow";
-  i18n = {
-    defaultLocale = "en_US.UTF-8";
-
-    extraLocaleSettings = {
-      LC_TIME = "en_US.UTF-8";
-      LC_ADDRESS = "en_US.UTF-8";
-      LC_IDENTIFICATION = "en_US.UTF-8";
-      LC_MEASUREMENT = "en_US.UTF-8";
-      LC_MONETARY = "en_US.UTF-8";
-      LC_NAME = "en_US.UTF-8";
-      LC_NUMERIC = "en_US.UTF-8";
-      LC_PAPER = "en_US.UTF-8";
-      LC_TELEPHONE = "en_US.UTF-8";
-    };
-  };
 
   nix = {
     settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
       trusted-users = ["tvrz"];
 
       max-jobs = 2;
@@ -65,7 +45,6 @@
 
   programs = {
     mtr.enable = true;
-    zsh.enable = true;
     nh = {
       enable = true;
       flake = "/home/tvrz/nixos";
@@ -73,18 +52,9 @@
   };
 
   environment.systemPackages = with pkgs; [
-    btop
-    eza
-    git
-    nano
     pciutils
     usbutils
-    iperf3
     lm_sensors
     util-linux
-    vim
-    openssl
-    ouch
-    ripgrep
   ];
 }

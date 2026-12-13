@@ -89,6 +89,7 @@
 
     commonModules = [
       inputs.disko.nixosModules.disko
+      ./modules/common.nix
       {nixpkgs.overlays = [unstableOverlay localPackagesOverlay];}
     ];
 

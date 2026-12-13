@@ -23,7 +23,6 @@ in {
 
   networking.hostName = "fuchsia";
 
-  time.timeZone = "Etc/UTC";
   i18n.defaultLocale = "C.UTF-8";
 
   users.users.yanville = {
@@ -40,16 +39,13 @@ in {
     openssh.authorizedKeys.keys = [keys.fuchsia.tvrz];
   };
 
-  programs.zsh = {
-    enable = true;
-    ohMyZsh = {
-      enable = true;
-      theme = "clean";
-      plugins = ["git"];
-      preLoaded = ''
-        [[ $USER == tvrz ]] && ZSH_THEME="bira"
-      '';
-    };
+  programs.zsh.enable = true;
+
+  programs.zsh.ohMyZsh = {
+    theme = "clean";
+    preLoaded = ''
+      [[ $USER == tvrz ]] && ZSH_THEME="bira"
+    '';
   };
 
   systemd.tmpfiles.rules = [
@@ -75,23 +71,11 @@ in {
   services.fstrim.enable = true;
 
   environment.systemPackages = with pkgs; [
-    curl
-    fastfetch
-    git
     ghostty.terminfo
-    htop
-    iperf3
-    mtr
-    nano
     rclone
-    vim
   ];
 
   nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
     trusted-users = ["yanville"];
   };
 

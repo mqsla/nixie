@@ -11,9 +11,10 @@
     ./modules/bettbox.nix
   ];
 
-  boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   services.bootvine.enable = true;
+
+  programs.zsh.enable = true;
 
   networking.hostName = "keyaki";
   system.stateVersion = "26.05";

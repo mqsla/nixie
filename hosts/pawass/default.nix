@@ -21,7 +21,6 @@ in {
 
   networking.hostName = "pawass";
 
-  time.timeZone = "Etc/UTC";
   i18n.defaultLocale = "C.UTF-8";
 
   users.users.root.extraGroups = ["docker"];
@@ -34,14 +33,8 @@ in {
     };
   };
 
-  programs.zsh = {
-    enable = true;
-    ohMyZsh = {
-      enable = true;
-      theme = "clean";
-      plugins = ["git"];
-    };
-  };
+  programs.zsh.enable = true;
+  programs.zsh.ohMyZsh.theme = "clean";
 
   systemd.tmpfiles.rules = [
     "f /root/.zshrc 0600 root root - -"
@@ -76,24 +69,6 @@ in {
   };
   services.qemuGuest.enable = true;
   services.fstrim.enable = true;
-
-  environment.systemPackages = with pkgs; [
-    curl
-    fastfetch
-    git
-    htop
-    iperf3
-    mtr
-    nano
-  ];
-
-  nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-    trusted-users = ["root"];
-  };
 
   system.stateVersion = "26.05";
 }
