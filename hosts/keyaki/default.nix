@@ -15,6 +15,7 @@
   services.bootvine.enable = true;
 
   programs.zsh.enable = true;
+  programs.zsh.ohMyZsh.theme = "bira";
 
   networking.hostName = "keyaki";
   system.stateVersion = "26.05";
