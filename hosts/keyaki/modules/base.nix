@@ -10,7 +10,7 @@
     firewall.enable = true;
   };
 
-  time.timeZone = "Europe/Moscow";
+  time.timeZone = "Etc/GMT-3";
 
   nix = {
     settings = {
