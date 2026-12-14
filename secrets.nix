@@ -11,5 +11,4 @@ in {
 
   # --- Pawass ---
   "secrets/pawass/zipline.env.age".publicKeys = recipients.pawass;
-
 }
