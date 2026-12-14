@@ -55,7 +55,6 @@
         nixpkgs.follows = "nixpkgs-unstable";
       };
     };
-
   };
 
   outputs = inputs @ {
