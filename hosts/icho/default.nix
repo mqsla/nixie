@@ -6,6 +6,8 @@ in {
     ./networking.nix
     ./modules/caddy.nix
     ./modules/mpc-bot.nix
+    ./modules/mariadb.nix
+    ./modules/postgresql.nix
   ];
 
   boot.loader = {
