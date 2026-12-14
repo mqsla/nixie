@@ -196,6 +196,27 @@
         "type": "github"
       }
     },
+    "freshgram": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793943344,
+        "narHash": "sha256-bdzU1UW182hFa8RJuBpIWXh7FdNTgj44mf3Md0koWA8=",
+        "ref": "main",
+        "rev": "bc78f61c8d3dc0c868d1e7e43440ceedac51171b",
+        "revCount": 9,
+        "type": "git",
+        "url": "https://relay.ngit.dev/npub18eectrgnhcmmp6e0ec6sp3scf4mvs8nh4vk9pxq5hhsuej9y7qrsrv9dm4/freshgram-flake.git"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://relay.ngit.dev/npub18eectrgnhcmmp6e0ec6sp3scf4mvs8nh4vk9pxq5hhsuej9y7qrsrv9dm4/freshgram-flake.git"
+      }
+    },
     "haskell-flake": {
       "locked": {
         "lastModified": 1776367004,
@@ -515,6 +536,7 @@
         "bootvine": "bootvine",
         "disko": "disko",
         "freesm": "freesm",
+        "freshgram": "freshgram",
         "helium-browser": "helium-browser",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",

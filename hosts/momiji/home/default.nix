@@ -1,5 +1,6 @@
 {
   agenix,
+  freshgram,
   pkgs,
   ...
 }: {
@@ -28,10 +29,10 @@
     packages = with pkgs; [
       agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
       audacity
-      ayugram-desktop
       claude-code
       codex
       ente-auth
+      (freshgram.packages.${pkgs.stdenv.hostPlatform.system}.freshgram-latest)
       keyguard
       krita
       mangohud
