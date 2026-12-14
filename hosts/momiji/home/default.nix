@@ -4,20 +4,21 @@
   ...
 }: {
   imports = [
-    ./programs/zen-browser.nix
-    ./programs/ghostty.nix
-    ./programs/gnome.nix
-    ./programs/nixcord.nix
     ./programs/easyeffects.nix
     ./programs/git.nix
-    ./programs/spicetify.nix
-    ./programs/minecraft.nix
-    ./programs/vscode.nix
-    # ./programs/zed-editor.nix
+    ./programs/ghostty.nix
+    ./programs/gnome.nix
+    ./programs/helium-browser.nix
     ./programs/intellij-idea.nix
     ./programs/libreoffice.nix
-    ./programs/thunderbird.nix
+    ./programs/minecraft.nix
+    ./programs/nixcord.nix
     ./programs/sober.nix
+    ./programs/spicetify.nix
+    ./programs/thunderbird.nix
+    ./programs/vscode.nix
+    ./programs/zen-browser.nix
+    # ./programs/zed-editor.nix
   ];
 
   home = {
@@ -25,10 +26,11 @@
     homeDirectory = "/home/yanville";
     stateVersion = "26.05";
     packages = with pkgs; [
+      agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
       audacity
       ayugram-desktop
-      codex
       claude-code
+      codex
       ente-auth
       keyguard
       krita
@@ -36,7 +38,6 @@
       rustdesk-flutter
       scrcpy
       pkgs.localPackages.clientside.truckersmp-cli
-      agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
     file.".local/share/Steam/package/beta".text = "publicbeta";
     file.".local/state/MangoHud/.keep".text = "";

@@ -2,17 +2,17 @@
   description = "NixOS configurations for momiji, keyaki, icho and pawass";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
     bootvine = {
       url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    home-manager-unstable = {
+    home-manager = {
       url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     agenix = {
@@ -38,28 +38,35 @@
 
     freesm = {
       url = "github:freesmteam/freesmlauncher";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     nixcord = {
       url = "github:4evy/nixcord";
-      inputs.nixpkgs-packages.follows = "nixpkgs-unstable";
+      inputs.nixpkgs-packages.follows = "nixpkgs";
     };
     spicetify = {
       url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    helium-browser = {
+      url = "github:0xc000022070/helium-browser-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
     };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs = {
-        home-manager.follows = "home-manager-unstable";
-        nixpkgs.follows = "nixpkgs-unstable";
+        home-manager.follows = "home-manager";
+        nixpkgs.follows = "nixpkgs";
       };
     };
   };
 
   outputs = inputs @ {
     nixpkgs,
-    nixpkgs-unstable,
+    nixpkgs-stable,
     ...
   }: let
     hostSystems = {
@@ -72,7 +79,7 @@
     forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
     unstableOverlay = final: _prev: {
-      unstable = import nixpkgs-unstable {
+      unstable = import nixpkgs {
         system = final.stdenv.hostPlatform.system;
         config.allowUnfree = true;
       };
@@ -100,13 +107,13 @@
   in {
     nixosConfigurations = {
       momiji = mkNixosSystem {
-        nixpkgsSource = nixpkgs-unstable;
+        nixpkgsSource = nixpkgs;
         system = hostSystems.momiji;
         specialArgs = {
-          inputs = inputs // {nixpkgs = nixpkgs-unstable;};
+          inputs = inputs // {nixpkgs = nixpkgs;};
         };
         modules = [
-          inputs.home-manager-unstable.nixosModules.home-manager
+          inputs.home-manager.nixosModules.home-manager
           inputs.nix-flatpak.nixosModules.nix-flatpak
           inputs.bootvine.nixosModules.default
           inputs.lanzaboote.nixosModules.lanzaboote
@@ -117,6 +124,7 @@
                 inputs.zen-browser.homeModules.beta
                 inputs.spicetify.homeManagerModules.spicetify
                 inputs.nixcord.homeModules.nixcord
+                inputs.helium-browser.homeModules.default
               ];
               extraSpecialArgs = {
                 inherit (inputs) agenix freesm spicetify;
@@ -127,13 +135,13 @@
       };
 
       keyaki = mkNixosSystem {
-        nixpkgsSource = nixpkgs-unstable;
+        nixpkgsSource = nixpkgs;
         system = hostSystems.keyaki;
         specialArgs = {
-          inputs = inputs // {nixpkgs = nixpkgs-unstable;};
+          inputs = inputs // {nixpkgs = nixpkgs;};
         };
         modules = [
-          inputs.home-manager-unstable.nixosModules.home-manager
+          inputs.home-manager.nixosModules.home-manager
           inputs.nix-flatpak.nixosModules.nix-flatpak
           inputs.bootvine.nixosModules.default
           ./hosts/keyaki
@@ -153,9 +161,11 @@
       };
 
       icho = mkNixosSystem {
-        nixpkgsSource = nixpkgs;
+        nixpkgsSource = nixpkgs-stable;
         system = hostSystems.icho;
-        specialArgs = {inherit inputs;};
+        specialArgs = {
+          inputs = inputs // {nixpkgs = nixpkgs-stable;};
+        };
         modules = [
           inputs.agenix.nixosModules.default
           inputs.mpc-bot.nixosModules.default
@@ -164,8 +174,11 @@
       };
 
       pawass = mkNixosSystem {
+        nixpkgsSource = nixpkgs-stable;
         system = hostSystems.pawass;
-        specialArgs = {inherit inputs;};
+        specialArgs = {
+          inputs = inputs // {nixpkgs = nixpkgs-stable;};
+        };
         modules = [
           inputs.agenix.nixosModules.default
           inputs.arion.nixosModules.arion
