@@ -66,26 +66,6 @@
         "url": "https://codeberg.org/wvhulle/bootvine"
       }
     },
-    "calagopus": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793467680,
-        "narHash": "sha256-sCKzClVr/0QfKqhtdq+ESHSKd1DGjAWGK1dOou0gp5Q=",
-        "owner": "wanivy",
-        "repo": "nix-calagopus",
-        "rev": "7de1bc8f21c996496e307ee61e9c17e037ef6540",
-        "type": "github"
-      },
-      "original": {
-        "owner": "wanivy",
-        "repo": "nix-calagopus",
-        "type": "github"
-      }
-    },
     "crane": {
       "locked": {
         "lastModified": 1793836618,
@@ -510,7 +490,6 @@
         "agenix": "agenix",
         "arion": "arion",
         "bootvine": "bootvine",
-        "calagopus": "calagopus",
         "disko": "disko",
         "freesm": "freesm",
         "home-manager-unstable": "home-manager-unstable",

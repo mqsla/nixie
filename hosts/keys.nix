@@ -12,9 +12,8 @@
     host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL1kWoc0d9PMDd6Ri92Cv/Ok7Gu1YiFBmsuTVP5EDkDm host@pawass";
   };
 
-  fuchsia = {
-    yanville = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO3GjcUT4hKEmqVg4DaJhdySRWNdRYgqfleaP2p/aK3b yanville@fuchsia";
+  shared = {
+    yanville = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO3GjcUT4hKEmqVg4DaJhdySRWNdRYgqfleaP2p/aK3b wanivy";
     tvrz = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEeTB+PkqGdH+qMxG/c/i3AFzDiZEqOvSQFNga32U/5h TVRZdev@gmail.com";
-    host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBVQcqst4mLA3dmCCHHIfGndv86BewtxU/Wt7zN5URGf";
   };
 }

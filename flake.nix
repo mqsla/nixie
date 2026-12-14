@@ -1,5 +1,5 @@
 {
-  description = "NixOS configurations for momiji, keyaki, icho, fuchsia and pawass";
+  description = "NixOS configurations for momiji, keyaki, icho and pawass";
 
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
@@ -56,10 +56,6 @@
       };
     };
 
-    calagopus = {
-      url = "github:wanivy/nix-calagopus";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = inputs @ {
@@ -71,7 +67,6 @@
       momiji = "x86_64-linux";
       keyaki = "x86_64-linux";
       icho = "x86_64-linux";
-      fuchsia = "x86_64-linux";
       pawass = "x86_64-linux";
     };
     supportedSystems = nixpkgs.lib.unique (builtins.attrValues hostSystems);
@@ -166,17 +161,6 @@
           inputs.agenix.nixosModules.default
           inputs.mpc-bot.nixosModules.default
           ./hosts/icho
-        ];
-      };
-
-      fuchsia = mkNixosSystem {
-        system = hostSystems.fuchsia;
-        specialArgs = {inherit inputs;};
-        modules = [
-          inputs.agenix.nixosModules.default
-          inputs.calagopus.nixosModules.default
-          {nixpkgs.overlays = [inputs.calagopus.overlays.default];}
-          ./hosts/fuchsia
         ];
       };
 
