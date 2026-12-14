@@ -11,8 +11,8 @@ in {
         "wheel"
       ];
       openssh.authorizedKeys.keys = [
-        keys.shared.tvrz
-        keys.momiji.yanville
+        keys.tvrz
+        keys.yanville
       ];
     };
   };

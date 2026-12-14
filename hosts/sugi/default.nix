@@ -25,7 +25,7 @@ in {
     isNormalUser = true;
     extraGroups = ["wheel"];
     shell = pkgs.zsh;
-    openssh.authorizedKeys.keys = [keys.shared.yanville];
+    openssh.authorizedKeys.keys = [keys.yanville];
   };
 
   programs.zsh = {

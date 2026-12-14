@@ -1,8 +1,8 @@
 let
   keys = import ./hosts/keys.nix;
   recipients = {
-    icho = with keys.icho; [host yanville tvrz];
-    pawass = with keys.pawass; [host yanville];
+    icho = [keys.icho keys.yanville keys.tvrz];
+    pawass = [keys.pawass keys.yanville keys.tvrz];
   };
 in {
   # --- Icho ---

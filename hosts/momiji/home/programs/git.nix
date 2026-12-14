@@ -5,7 +5,7 @@
 }: let
   email = "yanville@wanivy.com";
   keys = import ../../../keys.nix;
-  publicKey = keys.momiji.yanville;
+  publicKey = keys.yanville;
 in {
   home.file.".ssh/id_ed25519.pub".text = "${publicKey}\n";
 

@@ -28,7 +28,7 @@ in {
     mutableUsers = false;
     users.root = {
       hashedPassword = "$y$j9T$.8090qVZPCnP4lMpHrYvI/$ky3wRK0oBS2j.6VoCBwxJEvHcM6WxCZ.vlijy.IslU3";
-      openssh.authorizedKeys.keys = [keys.pawass.yanville];
+      openssh.authorizedKeys.keys = [keys.yanville];
       shell = pkgs.zsh;
     };
   };
