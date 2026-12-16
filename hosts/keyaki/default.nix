@@ -6,6 +6,7 @@
     ./modules/gnome.nix
     ./modules/pipewire.nix
     ./modules/peripherals.nix
+    ./modules/obs.nix
     ./modules/gaming.nix
     ./modules/sober.nix
     ./modules/bettbox.nix
