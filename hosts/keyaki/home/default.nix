@@ -23,6 +23,8 @@
       godot
       rustdesk-flutter
       scrcpy
+      blockbench
+      krita
     ];
     file.".local/state/MangoHud/.keep".text = "";
   };

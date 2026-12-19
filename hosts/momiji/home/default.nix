@@ -38,6 +38,7 @@
       mangohud
       rustdesk-flutter
       scrcpy
+      blockbench
       pkgs.localPackages.clientside.truckersmp-cli
     ];
     file.".local/share/Steam/package/beta".text = "publicbeta";
